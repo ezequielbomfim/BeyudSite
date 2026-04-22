@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BEYUD Technologies</title>
+  <meta name="description" content="Infraestrutura, cloud, automação, containers, Kubernetes e observabilidade com abordagem moderna, elegante e profissional." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#05070d;
+      --bg2:#0b0f18;
+      --card:rgba(255,255,255,.05);
+      --card2:#0a101b;
+      --text:#ffffff;
+      --muted:rgba(255,255,255,.66);
+      --soft:rgba(255,255,255,.45);
+      --line:rgba(255,255,255,.10);
+      --accent:#ffffff;
+      --shadow:0 20px 60px rgba(0,0,0,.35);
+      --radius:28px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255,255,255,.14), transparent 18%),
+        radial-gradient(circle at 70% 20%, rgba(86,110,255,.14), transparent 16%),
+        linear-gradient(180deg, #0b0f18 0%, #05070d 55%, #040507 100%);
+      color:var(--text);
+    }
+    body::before{
+      content:"";
+      position:fixed; inset:0; z-index:-1;
+      background-image:
+        linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.02) 1px, transparent 1px);
+      background-size:44px 44px;
+      mask-image:radial-gradient(ellipse at center, black 45%, transparent 85%);
+      pointer-events:none;
+    }
+    a{text-decoration:none;color:inherit}
+    .container{width:min(1180px, calc(100% - 48px)); margin:0 auto}
+    .header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter:blur(18px);
+      background:rgba(5,7,13,.70);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .header-row{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:18px 0;
+      gap:24px;
+    }
+    .brand{
+      letter-spacing:.35em; font-weight:300; font-size:34px;
+      line-height:1;
+    }
+    .brand-sub{
+      margin-top:4px; font-size:11px; letter-spacing:.45em; text-transform:uppercase; color:var(--soft);
+    }
+    .nav{display:flex; gap:30px; color:rgba(255,255,255,.74); font-size:15px}
+    .nav a:hover{color:#fff}
+    .btn{
+      display:inline-flex; align-items:center; gap:10px;
+      border-radius:999px; padding:14px 24px;
+      font-weight:600; transition:.25s ease;
+      border:1px solid transparent;
+    }
+    .btn-primary{background:#fff; color:#05070d}
+    .btn-primary:hover{opacity:.92; transform:translateY(-1px)}
+    .btn-ghost{background:rgba(255,255,255,.05); border-color:rgba(255,255,255,.15); color:#fff}
+    .btn-ghost:hover{background:rgba(255,255,255,.10)}
+    .badge{
+      display:inline-flex; padding:8px 16px; border-radius:999px;
+      border:1px solid var(--line); background:rgba(255,255,255,.05);
+      text-transform:uppercase; letter-spacing:.28em; font-size:11px; color:rgba(255,255,255,.72); font-weight:500;
+    }
+    .hero{
+      padding:72px 0 84px;
+      display:grid; grid-template-columns:1.15fr .85fr; gap:44px; align-items:center;
+    }
+    h1{
+      margin:0; font-size:72px; line-height:1.02; letter-spacing:-.04em;
+      font-weight:700;
+    }
+    .lead{
+      margin:28px 0 0; max-width:760px;
+      color:var(--muted); font-size:22px; line-height:1.7;
+    }
+    .hero-actions{display:flex; gap:14px; flex-wrap:wrap; margin-top:34px}
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+    .hero-panel{padding:28px; position:relative; overflow:hidden}
+    .hero-panel::before{
+      content:""; position:absolute; inset:-35% auto auto -10%;
+      width:220px; height:220px; border-radius:50%; background:rgba(255,255,255,.08);
+      filter:blur(50px);
+    }
+    .mini-list{display:grid; gap:14px; margin-top:30px}
+    .mini-item{
+      background:#0a101b; border:1px solid var(--line); border-radius:22px;
+      padding:16px 18px; color:rgba(255,255,255,.74); line-height:1.65; font-size:15px;
+    }
+    .positioning{
+      margin-top:20px; padding:22px;
+      border:1px solid var(--line); border-radius:26px; background:rgba(0,0,0,.22);
+    }
+    .eyebrow{font-size:11px; text-transform:uppercase; letter-spacing:.22em; color:var(--soft)}
+    .section{padding:84px 0}
+    .section.alt{
+      border-top:1px solid rgba(255,255,255,.08);
+      border-bottom:1px solid rgba(255,255,255,.08);
+      background:rgba(255,255,255,.03);
+    }
+    .section-head{max-width:760px}
+    .section-title{
+      margin:0; font-size:46px; line-height:1.12; letter-spacing:-.03em;
+    }
+    .section-text{
+      margin:18px 0 0; font-size:19px; line-height:1.8; color:var(--muted);
+    }
+    .services-grid{
+      margin-top:42px;
+      display:grid; grid-template-columns:repeat(4,1fr); gap:18px;
+    }
+    .service-card{padding:28px; min-height:280px; transition:.25s ease}
+    .service-card:hover{transform:translateY(-4px); background:rgba(255,255,255,.07)}
+    .icon-box{
+      width:64px; height:64px; border-radius:20px;
+      display:flex; align-items:center; justify-content:center;
+      border:1px solid var(--line); background:#0a101b;
+      color:#fff; font-size:30px;
+    }
+    .service-card h3, .diff-card h3{margin:22px 0 0; font-size:24px}
+    .service-card p, .diff-card p{margin:12px 0 0; color:rgba(255,255,255,.62); line-height:1.8}
+    .about-grid{
+      display:grid; grid-template-columns:.95fr 1.05fr; gap:36px; align-items:start;
+    }
+    .diff-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+    .diff-card{padding:26px}
+    .tech-top{
+      display:grid; grid-template-columns:.95fr 1.05fr; gap:36px; align-items:start;
+    }
+    .tech-note{padding:28px}
+    .tech-grid{
+      margin-top:42px;
+      display:grid; grid-template-columns:repeat(5,1fr); gap:18px;
+    }
+    .tech-card{
+      padding:26px 20px; min-height:190px;
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      text-align:center; transition:.25s ease;
+      background:#ffffff;
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .tech-card:hover{transform:translateY(-4px); background:#ffffff}
+    .tech-logo{
+      width:82px; height:82px; object-fit:contain; filter:none;
+    }
+    .tech-name{margin-top:18px; font-size:17px; font-weight:600; color:#05070d}
+    .contact-grid{
+      display:grid; grid-template-columns:.92fr 1.08fr; gap:36px; align-items:start;
+    }
+    .contact-card{padding:30px}
+    label{display:block; margin-bottom:8px; color:rgba(255,255,255,.70); font-size:14px}
+    input, textarea{
+      width:100%; border-radius:22px; border:1px solid var(--line); background:rgba(0,0,0,.20);
+      color:#fff; padding:15px 16px; font:inherit; outline:none;
+    }
+    input:focus, textarea:focus{border-color:rgba(255,255,255,.26)}
+    textarea{min-height:140px; resize:vertical}
+    .form-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:18px}
+    .form-block{margin-top:18px}
+    .form-foot{
+      margin-top:22px; display:flex; align-items:center; justify-content:space-between; gap:16px;
+      flex-wrap:wrap;
+    }
+    .muted{color:rgba(255,255,255,.45); font-size:14px}
+    footer{
+      border-top:1px solid rgba(255,255,255,.08);
+      background:#040507;
+    }
+    .footer-row{
+      display:flex; align-items:center; justify-content:space-between; gap:24px;
+      padding:28px 0; color:rgba(255,255,255,.45); font-size:14px;
+    }
+    .kicker{margin-bottom:16px}
+    .hidden-mobile{display:block}
+    @media (max-width: 1100px){
+      h1{font-size:58px}
+      .services-grid{grid-template-columns:repeat(2,1fr)}
+      .tech-grid{grid-template-columns:repeat(3,1fr)}
+      .hero, .about-grid, .tech-top, .contact-grid{grid-template-columns:1fr}
+    }
+    @media (max-width: 760px){
+      .container{width:min(100% - 32px, 1180px)}
+      .nav{display:none}
+      .brand{font-size:28px}
+      .hero{padding:48px 0 60px}
+      h1{font-size:42px}
+      .lead{font-size:18px}
+      .section{padding:62px 0}
+      .section-title{font-size:34px}
+      .services-grid, .diff-grid, .tech-grid, .form-grid{grid-template-columns:1fr}
+      .hero-panel{padding:22px}
+      .tech-logo{width:72px;height:72px}
+      .footer-row{flex-direction:column; align-items:flex-start}
+      .hidden-mobile{display:none}
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-row">
+      <a href="#top">
+        <div class="brand">BEYUD</div>
+        <div class="brand-sub">Technologies</div>
+      </a>
+      <nav class="nav">
+        <a href="#servicos">Serviços</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#tecnologias">Tecnologias</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <a class="btn btn-primary hidden-mobile" href="#contato">Fale conosco</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="container hero">
+      <div>
+        <div class="badge">Infraestrutura • Cloud • DevOps • Observabilidade</div>
+        <h1>Tecnologia moderna para operações que precisam de estabilidade e controle.</h1>
+        <p class="lead">
+          A BEYUD Technologies entrega soluções em infraestrutura, cloud, automação,
+          containers e observabilidade para empresas que precisam de ambientes estáveis,
+          seguros e preparados para crescer com consistência.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#servicos">Conhecer serviços →</a>
+          <a class="btn btn-ghost" href="#sobre">Entender a proposta</a>
+        </div>
+      </div>
+
+      <div class="card hero-panel">
+        <div class="brand" style="font-size:36px">BEYUD</div>
+        <div class="brand-sub" style="font-size:11px">Technologies</div>
+
+        <div class="mini-list">
+          <div class="mini-item">Infraestrutura e cloud com arquitetura voltada à estabilidade.</div>
+          <div class="mini-item">Automação, containers e Kubernetes para operações modernas.</div>
+          <div class="mini-item">Observabilidade aplicada com métricas, logs e visibilidade contínua.</div>
+        </div>
+
+        <div class="positioning">
+          <div class="eyebrow">Posicionamento</div>
+          <p style="margin:12px 0 0; color:var(--muted); line-height:1.8">
+            Uma presença digital premium para representar uma empresa de tecnologia focada em
+            operação real, performance, confiabilidade e evolução contínua.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicos" class="container section">
+      <div class="section-head">
+        <div class="badge kicker">Serviços</div>
+        <h2 class="section-title">Serviços essenciais para uma operação moderna de TI.</h2>
+        <p class="section-text">
+          A proposta da BEYUD é clara: estruturar, automatizar, publicar e monitorar ambientes
+          de TI com base sólida, segurança operacional e visão de crescimento.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        <article class="card service-card">
+          <div class="icon-box">☁</div>
+          <h3>Cloud & Arquitetura</h3>
+          <p>Estruturação de ambientes modernos em nuvem com foco em estabilidade, segurança e crescimento.</p>
+        </article>
+        <article class="card service-card">
+          <div class="icon-box">⚙</div>
+          <h3>DevOps & Automação</h3>
+          <p>Pipelines, padronização e automação para acelerar entregas e reduzir atividades manuais.</p>
+        </article>
+        <article class="card service-card">
+          <div class="icon-box">⬢</div>
+          <h3>Containers & Kubernetes</h3>
+          <p>Aplicações containerizadas com base sólida para publicação, operação contínua e evolução.</p>
+        </article>
+        <article class="card service-card">
+          <div class="icon-box">📊</div>
+          <h3>Observabilidade</h3>
+          <p>Métricas, logs, dashboards e alertas para dar visibilidade real à operação.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="sobre" class="section alt">
+      <div class="container about-grid">
+        <div class="section-head">
+          <div class="badge kicker">Sobre</div>
+          <h2 class="section-title">Uma marca criada para unir presença premium, capacidade técnica e confiança operacional.</h2>
+          <p class="section-text">
+            A BEYUD nasce com foco em soluções de TI que combinam infraestrutura, cloud, automação,
+            containers, Kubernetes e observabilidade, sempre com uma apresentação clara, moderna e profissional.
+          </p>
+        </div>
+
+        <div class="diff-grid">
+          <article class="card diff-card">
+            <div class="icon-box">🌐</div>
+            <h3>Operação estruturada</h3>
+            <p>Ambientes pensados para funcionar com clareza, padrão e previsibilidade.</p>
+          </article>
+          <article class="card diff-card">
+            <div class="icon-box">🛡</div>
+            <h3>Base confiável</h3>
+            <p>Infraestrutura, segurança e boas práticas para crescer com mais controle.</p>
+          </article>
+          <article class="card diff-card">
+            <div class="icon-box">📈</div>
+            <h3>Visibilidade contínua</h3>
+            <p>Monitoramento e observabilidade aplicados ao dia a dia da operação.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="tecnologias" class="container section">
+      <div class="tech-top">
+        <div class="section-head">
+          <div class="badge kicker">Tecnologias</div>
+          <h2 class="section-title">Stacks e tecnologias sustentadas em ambientes modernos e operações reais.</h2>
+          <p class="section-text">
+            A BEYUD atua com tecnologias relevantes para cloud, containers, automação,
+            observabilidade e sustentação de infraestrutura, sempre com foco em padronização,
+            visibilidade e evolução contínua.
+          </p>
+        </div>
+        <div class="card tech-note">
+          <div class="eyebrow">Ecossistema técnico</div>
+          <p style="margin:12px 0 0; color:var(--muted); line-height:1.8">
+            As tecnologias abaixo representam a base do tipo de entrega que a BEYUD quer comunicar:
+            ambientes em nuvem, plataformas containerizadas, automação de infraestrutura,
+            observabilidade e operação Linux com visão prática de produção.
+          </p>
+        </div>
+      </div>
+
+      <div class="tech-grid">
+        <article class="card tech-card"><img class="tech-logo" src="assets/aws.png" alt="AWS" /><div class="tech-name">AWS</div></article>
+        <article class="card tech-card"><img class="tech-logo" src="assets/oci.png" alt="OCI" /><div class="tech-name">OCI</div></article>
+        <article class="card tech-card"><img class="tech-logo" src="assets/azure.png" alt="Azure" /><div class="tech-name">Azure</div></article>
+        <article class="card tech-card"><img class="tech-logo" src="assets/terraform.png" alt="Terraform" /><div class="tech-name">Terraform</div></article>
+        <article class="card tech-card"><img class="tech-logo" src="assets/docker.png" alt="Docker" /><div class="tech-name">Docker</div></article>
+        <article class="card tech-card"><img class="tech-logo" src="assets/kubernetes.png" alt="Kubernetes" /><div class="tech-name">Kubernetes</div></article>
+        <article class="card tech-card"><img class="tech-logo" src="assets/ansible.png" alt="Ansible" /><div class="tech-name">Ansible</div></article>
+        <article class="card tech-card"><img class="tech-logo" src="assets/grafana.png" alt="Grafana" /><div class="tech-name">Grafana</div></article>
+        <article class="card tech-card"><img class="tech-logo" src="assets/prometheus.png" alt="Prometheus" /><div class="tech-name">Prometheus</div></article>
+        <article class="card tech-card"><img class="tech-logo" src="assets/vmware.png" alt="VmWare" /><div class="tech-name">VmWare</div></article>
+      </div>
+    </section>
+
+    <section id="contato" class="section alt">
+      <div class="container contact-grid">
+        <div>
+          <div class="badge kicker">Contato</div>
+          <h2 class="section-title">Vamos construir uma operação mais moderna, visível e preparada para crescer.</h2>
+          <p class="section-text">
+            Esta área já está pronta para receber seus dados reais, integração com formulário,
+            WhatsApp, e-mail, fluxo comercial e canais oficiais da BEYUD.
+          </p>
+        </div>
+
+        <div class="card contact-card">
+          <div class="form-grid">
+            <div>
+              <label>Nome</label>
+              <input placeholder="Seu nome" />
+            </div>
+            <div>
+              <label>Empresa</label>
+              <input placeholder="Sua empresa" />
+            </div>
+          </div>
+
+          <div class="form-block">
+            <label>Mensagem</label>
+            <textarea placeholder="Conte brevemente o que sua empresa precisa."></textarea>
+          </div>
+
+          <div class="form-foot">
+            <div class="muted">Estrutura pronta para integração real.</div>
+            <a class="btn btn-primary" href="#">Enviar contato</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>
+        <div class="brand" style="font-size:22px; letter-spacing:.28em">BEYUD</div>
+        <div class="brand-sub" style="font-size:10px">Technologies</div>
+      </div>
+      <div>
+        Presença digital moderna para uma empresa de tecnologia com foco em infraestrutura, cloud,
+        automação, containers, Kubernetes e observabilidade.
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
